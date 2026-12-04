@@ -1,5 +1,10 @@
+#![deny(missing_docs)]
+
+//! Rich-style terminal text: ANSI-styled strings and simple tables.
+
 use std::fmt::Write as _;
 
+/// Text with accumulated ANSI style codes.
 #[derive(Clone, Debug, Default)]
 pub struct Styled {
     text: String,
@@ -7,6 +12,7 @@ pub struct Styled {
 }
 
 impl Styled {
+    /// Plain text with no styles yet.
     pub fn new(text: impl Into<String>) -> Self {
         Self {
             text: text.into(),
@@ -19,66 +25,82 @@ impl Styled {
         self
     }
 
+    /// Foreground red.
     pub fn red(self) -> Self {
         self.code("\x1b[31m")
     }
 
+    /// Foreground green.
     pub fn green(self) -> Self {
         self.code("\x1b[32m")
     }
 
+    /// Foreground yellow.
     pub fn yellow(self) -> Self {
         self.code("\x1b[33m")
     }
 
+    /// Foreground blue.
     pub fn blue(self) -> Self {
         self.code("\x1b[34m")
     }
 
+    /// Foreground magenta.
     pub fn magenta(self) -> Self {
         self.code("\x1b[35m")
     }
 
+    /// Foreground cyan.
     pub fn cyan(self) -> Self {
         self.code("\x1b[36m")
     }
 
+    /// Bright black foreground.
     pub fn gray(self) -> Self {
         self.code("\x1b[90m")
     }
 
+    /// Bold weight.
     pub fn bold(self) -> Self {
         self.code("\x1b[1m")
     }
 
+    /// Dimmed intensity.
     pub fn dim(self) -> Self {
         self.code("\x1b[2m")
     }
 
+    /// Italic face.
     pub fn italic(self) -> Self {
         self.code("\x1b[3m")
     }
 
+    /// Underlined text.
     pub fn underline(self) -> Self {
         self.code("\x1b[4m")
     }
 
+    /// Struck-through text.
     pub fn strikethrough(self) -> Self {
         self.code("\x1b[9m")
     }
 
+    /// Red background.
     pub fn on_red(self) -> Self {
         self.code("\x1b[41m")
     }
 
+    /// Blue background.
     pub fn on_blue(self) -> Self {
         self.code("\x1b[44m")
     }
 
+    /// Bright black background.
     pub fn on_gray(self) -> Self {
         self.code("\x1b[100m")
     }
 
+    /// Wraps the text in the accumulated escape codes.
     pub fn render(self) -> String {
         let mut out = String::with_capacity(self.text.len() + self.codes.len() * 5 + 4);
         for code in &self.codes {
@@ -98,6 +120,7 @@ impl std::fmt::Display for Styled {
     }
 }
 
+/// Renders an aligned ASCII table with a header row and separators.
 pub fn table(headers: &[&str], rows: &[Vec<String>]) -> String {
     let column_count = headers.len();
     let mut widths: Vec<usize> = headers.iter().map(|h| h.len()).collect();

@@ -1,6 +1,6 @@
 [package]
 name = "rich-guru"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "rich-style terminal output for Rust - ANSI colors, styled text and aligned tables, zero dependencies"
 license = "MIT OR Apache-2.0"
